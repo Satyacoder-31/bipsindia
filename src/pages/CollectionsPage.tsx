@@ -18,7 +18,7 @@ export function CollectionsPage() {
   const items = PRODUCTS.filter((p) => p.collection === activeCollection.slug)
 
   return (
-    <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
+    <div className="pt-28 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
       <SectionHeading
         eyebrow="Curated Wholesale Edits"
         title="Seasonal Kurti Collections"
@@ -26,7 +26,7 @@ export function CollectionsPage() {
       />
 
       {/* Collection Selector Pills */}
-      <div className="mt-8 flex flex-wrap gap-2.5">
+      <div className="mt-7 flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2.5 pb-1">
         {COLLECTIONS.map((col) => {
           const active = col.slug === activeCollection.slug
           return (
@@ -34,7 +34,7 @@ export function CollectionsPage() {
               key={col.slug}
               type="button"
               onClick={() => setSearchParams({ type: col.slug })}
-              className={`px-5 py-2.5 text-xs uppercase tracking-[0.18em] border transition-colors cursor-pointer ${
+              className={`shrink-0 px-4 sm:px-5 py-2.5 text-xs uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
                 active
                   ? 'bg-[#4A0E1B] border-[#4A0E1B] text-[#F9F5EF] font-medium'
                   : 'bg-[#FCF9F4] border-[#C59B5F]/35 text-[#1A1615] hover:border-[#4A0E1B]'
@@ -86,7 +86,7 @@ export function CollectionsPage() {
       </div>
 
       {/* Collection Grid */}
-      <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
         {items.map((product) => (
           <ProductCard
             key={product.id}

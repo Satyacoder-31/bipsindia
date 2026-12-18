@@ -18,7 +18,7 @@ export function RootLayout() {
 
   return (
     <SmoothScroll>
-      <div className="min-h-screen flex flex-col bg-[#F9F5EF] text-[#1A1615] relative">
+      <div className="min-h-screen flex flex-col bg-[#F9F5EF] text-[#1A1615] relative overflow-x-clip">
         <div className="grain-overlay" aria-hidden="true" />
         <Preloader />
         <CustomCursor />

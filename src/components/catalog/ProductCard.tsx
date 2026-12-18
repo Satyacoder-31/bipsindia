@@ -130,44 +130,61 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
       </div>
 
       {/* Product Info */}
-      <div className="p-4 flex-1 flex flex-col justify-between">
+      <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-[#8E6D3F]">
-            <span>{product.fabric}</span>
-            <span>MOQ {product.moqPieces} Pcs</span>
+          <div className="flex items-center justify-between gap-1.5 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#8E6D3F]">
+            <span className="truncate">{product.fabric}</span>
+            <span className="shrink-0">MOQ {product.moqPieces}</span>
           </div>
 
-          <Link to={`/product/${product.slug}`} className="block mt-1.5">
-            <h3 className="font-serif text-lg sm:text-xl font-medium leading-snug text-[#1A1615] group-hover:text-[#4A0E1B] transition-colors line-clamp-2">
+          <Link to={`/product/${product.slug}`} className="block mt-1">
+            <h3 className="font-serif text-base sm:text-xl font-medium leading-snug text-[#1A1615] group-hover:text-[#4A0E1B] transition-colors line-clamp-2">
               {product.name}
             </h3>
           </Link>
         </div>
 
-        <div className="mt-3 pt-3 border-t border-[#C59B5F]/20 flex items-center justify-between gap-2">
+        <div className="mt-2.5 sm:mt-3 pt-2.5 sm:pt-3 border-t border-[#C59B5F]/20 flex items-center justify-between gap-1.5">
           {isWholesaleApproved ? (
-            <div>
-              <p className="text-sm sm:text-base font-semibold text-[#4A0E1B]">
+            <div className="min-w-0">
+              <p className="text-xs sm:text-base font-semibold text-[#4A0E1B]">
                 {formatINR(product.basePrice)}
-                <span className="text-[11px] font-normal text-[#6E635E]"> / pc</span>
+                <span className="text-[10px] sm:text-[11px] font-normal text-[#6E635E]"> /pc</span>
               </p>
-              <p className="text-[10px] text-[#6E635E]">
-                Bulk 50+: {formatINR(product.tiers[2].price)}/pc · MRP {formatINR(product.mrp)}
+              <p className="text-[9px] sm:text-[10px] text-[#6E635E] truncate">
+                50+: {formatINR(product.tiers[2].price)} · MRP {formatINR(product.mrp)}
               </p>
             </div>
           ) : (
             <Link
               to="/wholesale-register"
-              className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-[#4A0E1B] hover:underline"
+              className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-[#4A0E1B] hover:underline"
             >
-              <Lock className="w-3 h-3 text-[#C59B5F]" /> Unlock Trade Rate
+              <Lock className="w-3 h-3 text-[#C59B5F] shrink-0" /> Trade Rate
             </Link>
           )}
 
-          <span className="text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 bg-[#EFE7DB] text-[#1A1615] shrink-0">
+          <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.1em] px-1.5 sm:px-2 py-0.5 bg-[#EFE7DB] text-[#1A1615] shrink-0">
             {product.sizes[0]}–{product.sizes[product.sizes.length - 1]}
           </span>
         </div>
+
+        {/* Mobile Quick Add Action */}
+        <button
+          type="button"
+          onClick={handleQuickAdd}
+          className="mt-2.5 w-full py-2 bg-[#4A0E1B] text-[#F9F5EF] text-[10px] uppercase tracking-[0.16em] font-medium flex items-center justify-center gap-1.5 sm:hidden cursor-pointer active:bg-[#24060D]"
+        >
+          {addedFeedback ? (
+            <>
+              <Sparkles className="w-3 h-3 text-[#DFC191]" /> Added {product.moqPieces} Pcs
+            </>
+          ) : (
+            <>
+              <Plus className="w-3 h-3 text-[#DFC191]" /> Add {product.moqPieces} Pcs
+            </>
+          )}
+        </button>
       </div>
     </article>
   )

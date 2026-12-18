@@ -185,7 +185,7 @@ export function HomePage() {
   return (
     <div ref={pageRef}>
       {/* 1. FULL-SCREEN EDITORIAL PARALLAX HERO */}
-      <section className="hero-section relative min-h-[92vh] sm:min-h-screen flex items-center pt-28 pb-20 overflow-hidden bg-[#1A0B0E] text-[#F9F5EF]">
+      <section className="hero-section relative min-h-[88vh] sm:min-h-screen flex items-end sm:items-center pt-24 pb-12 sm:pt-28 sm:pb-20 overflow-hidden bg-[#1A0B0E] text-[#F9F5EF]">
         <div
           ref={heroBgRef}
           className="absolute inset-0 -top-12 -bottom-12 will-change-transform"
@@ -193,10 +193,10 @@ export function HomePage() {
           <img
             src={currentSlide.image}
             alt="VIPS India luxury wholesale kurti editorial in Ahmedabad"
-            className="w-full h-full object-cover object-center scale-105 transition-opacity duration-700"
+            className="w-full h-full object-cover object-[70%_20%] sm:object-center scale-105 transition-opacity duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1A0B0E]/92 via-[#1A0B0E]/55 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1A0B0E]/90 via-transparent to-[#1A0B0E]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1A0B0E] via-[#1A0B0E]/75 to-[#1A0B0E]/35 sm:bg-gradient-to-r sm:from-[#1A0B0E]/92 sm:via-[#1A0B0E]/55 sm:to-transparent" />
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#1A0B0E]/90 via-transparent to-[#1A0B0E]/35" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-10">
@@ -290,12 +290,12 @@ export function HomePage() {
             Shop by Category
           </h2>
 
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
+          <div className="mt-8 sm:mt-10 flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-5 pb-2 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-8 sm:overflow-visible">
             {COLLECTIONS.map((col) => (
               <Link
                 key={col.slug}
                 to={`/collections?type=${col.slug}`}
-                className="group flex flex-col items-center text-center"
+                className="group shrink-0 w-36 sm:w-auto snap-start flex flex-col items-center text-center"
               >
                 <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border border-[#C59B5F]/35 bg-[#EFE7DB] shadow-sm">
                   <img
@@ -451,7 +451,7 @@ export function HomePage() {
 
         <div
           ref={horizontalTrackRef}
-          className="flex gap-6 px-4 sm:px-6 lg:px-16 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 snap-x snap-mandatory"
+          className="flex gap-4 sm:gap-6 px-4 sm:px-6 lg:px-16 overflow-x-auto no-scrollbar lg:overflow-visible pb-4 lg:pb-0 snap-x snap-mandatory"
         >
           {COLLECTIONS.map((col) => (
             <Link
@@ -532,7 +532,7 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
           {displayedProducts.map((product) => (
             <ProductCard
               key={product.id}

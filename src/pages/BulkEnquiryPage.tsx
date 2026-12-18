@@ -27,7 +27,7 @@ export function BulkEnquiryPage() {
   }
 
   return (
-    <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-6xl">
+    <div className="pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-6xl">
       <SectionHeading
         eyebrow="Bulk & Custom Manufacturing"
         title="Request a Wholesale Factory Quote"

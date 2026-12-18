@@ -170,7 +170,7 @@ export function CheckoutPage() {
 
   if (confirmedOrder) {
     return (
-      <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-3xl">
+      <div className="pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-3xl">
         <div className="p-8 sm:p-12 bg-[#FCF9F4] border border-[#C59B5F]/45 text-center space-y-5">
           <CheckCircle2 className="w-14 h-14 text-[#1F5C42] mx-auto" />
           <p className="text-[10px] uppercase tracking-[0.28em] text-[#8E6D3F]">
@@ -219,7 +219,7 @@ export function CheckoutPage() {
   }
 
   return (
-    <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
+    <div className="pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
       <SectionHeading
         eyebrow="B2B Checkout · Ahmedabad Dispatch"
         title="GST Billing & Freight Checkout"

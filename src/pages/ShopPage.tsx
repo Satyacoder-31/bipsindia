@@ -249,7 +249,7 @@ export function ShopPage() {
   )
 
   return (
-    <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
+    <div className="pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[#C59B5F]/25">
         <SectionHeading
           eyebrow="B2B Wholesale Catalog · 32 Designs"
@@ -381,7 +381,7 @@ export function ShopPage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-6">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -397,8 +397,9 @@ export function ShopPage() {
       {/* Mobile Filter Drawer */}
       {mobileFiltersOpen && (
         <div className="fixed inset-0 z-50 lg:hidden bg-[#1A0B0E]/60 flex">
-          <div className="w-80 max-w-[88vw] bg-[#F9F5EF] h-full p-6 overflow-y-auto">
-            <div className="flex justify-end mb-4">
+          <div className="w-80 max-w-[88vw] bg-[#F9F5EF] h-full flex flex-col">
+            <div className="px-6 py-4 border-b border-[#C59B5F]/25 flex items-center justify-between bg-[#FCF9F4]">
+              <span className="font-serif text-xl font-medium text-[#1A1615]">Filters</span>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
@@ -408,7 +409,16 @@ export function ShopPage() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            {filterPanel}
+            <div className="flex-1 overflow-y-auto p-6">{filterPanel}</div>
+            <div className="p-4 border-t border-[#C59B5F]/25 bg-[#FCF9F4]">
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(false)}
+                className="w-full py-3 bg-[#4A0E1B] text-[#F9F5EF] text-xs uppercase tracking-[0.2em] font-medium"
+              >
+                Show {filteredProducts.length} Styles
+              </button>
+            </div>
           </div>
           <div className="flex-1" onClick={() => setMobileFiltersOpen(false)} />
         </div>

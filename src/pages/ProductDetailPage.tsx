@@ -106,7 +106,7 @@ export function ProductDetailPage() {
   }
 
   return (
-    <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
+    <div className="pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
@@ -433,11 +433,11 @@ export function ProductDetailPage() {
       <GoldDivider ornament className="my-20" />
 
       {/* Related Products */}
-      <section>
+      <section className="pb-20 lg:pb-0">
         <h2 className="font-serif text-3xl font-medium text-[#1A1615] mb-8">
           Recommended Wholesale Pairings
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
           {related.map((item) => (
             <ProductCard
               key={item.id}
@@ -447,6 +447,27 @@ export function ProductDetailPage() {
           ))}
         </div>
       </section>
+
+      {/* Sticky Mobile Wholesale Order Bar */}
+      <div className="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-[#FCF9F4]/95 backdrop-blur-md border-t border-[#C59B5F]/40 px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-8px_30px_rgba(26,22,21,0.12)]">
+        <div className="min-w-0">
+          <p className="text-[10px] uppercase tracking-[0.16em] text-[#8E6D3F] truncate">
+            {packCount} {packCount === 1 ? 'Set' : 'Sets'} · {totalPieces} Pcs
+          </p>
+          <p className="text-sm font-semibold text-[#1A1615]">
+            {isWholesaleApproved
+              ? `${formatINR(activeTier.price)}/pc · ${formatINR(activeTier.price * totalPieces)}`
+              : 'Trade Rate Locked'}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={handleAddToOrder}
+          className="px-5 py-3 bg-[#4A0E1B] text-[#F9F5EF] text-[11px] uppercase tracking-[0.18em] font-medium shrink-0 cursor-pointer"
+        >
+          Add to Order
+        </button>
+      </div>
 
       <QuickViewModal product={quickProduct} onClose={() => setQuickProduct(null)} />
     </div>

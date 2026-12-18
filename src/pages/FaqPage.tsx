@@ -7,7 +7,7 @@ export function FaqPage() {
   const [openIdx, setOpenIdx] = useState<number | null>(0)
 
   return (
-    <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-4xl">
+    <div className="pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-4xl">
       <SectionHeading
         align="center"
         eyebrow="Wholesale Support"

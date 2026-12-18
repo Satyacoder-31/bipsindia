@@ -65,7 +65,7 @@ const CONTENT = {
 export function PolicyPage({ kind }: PolicyPageProps) {
   const doc = CONTENT[kind]
   return (
-    <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-4xl">
+    <div className="pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-4xl">
       <SectionHeading eyebrow={doc.eyebrow} title={doc.title} />
       <div className="mt-10 space-y-8 bg-[#FCF9F4] border border-[#C59B5F]/35 p-7 sm:p-10">
         {doc.sections.map((s) => (

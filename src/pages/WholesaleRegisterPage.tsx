@@ -85,7 +85,7 @@ export function WholesaleRegisterPage() {
   }
 
   return (
-    <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-6xl">
+    <div className="pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-6xl">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Left: Trade Benefits & Current Status */}
         <div className="lg:col-span-5 space-y-6">

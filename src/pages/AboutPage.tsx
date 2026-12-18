@@ -51,7 +51,7 @@ const TEAM = [
 
 export function AboutPage() {
   return (
-    <div className="pt-36 pb-24">
+    <div className="pt-24 sm:pt-32 pb-24">
       <section className="px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">

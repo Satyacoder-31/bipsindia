@@ -64,7 +64,7 @@ export function LookbookPage() {
   const isWholesaleApproved = useCartStore((s) => s.isWholesaleApproved)
 
   return (
-    <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
+    <div className="pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
       <SectionHeading
         eyebrow="Editorial Lookbook · 2026"
         title="The Ahmedabad Craft Campaign"

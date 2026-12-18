@@ -13,7 +13,7 @@ export function ContactPage() {
   }
 
   return (
-    <div className="pt-36 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
+    <div className="pt-24 sm:pt-32 pb-24 px-4 sm:px-6 lg:px-8 mx-auto max-w-7xl">
       <SectionHeading
         eyebrow="Ahmedabad Wholesale Desk"
         title="Visit or Connect With VIPS India"
